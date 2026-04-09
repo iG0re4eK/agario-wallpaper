@@ -1,5 +1,5 @@
 class Agario {
-  constructor(context, x, y, radius) {
+  constructor(context, x, y, radius, name = null) {
     this.context = context;
     this.x = x;
     this.y = y;
@@ -10,6 +10,7 @@ class Agario {
     this.target = null;
     this.targetType = null;
     this.id = Math.random();
+    this.name = name;
   }
 
   getRandomColor() {
@@ -38,6 +39,35 @@ class Agario {
     this.context.strokeStyle = "#ffffff";
     this.context.lineWidth = 2;
     this.context.stroke();
+
+    this.drawName();
+  }
+
+  drawName() {
+    if (!this.name) return;
+
+    let fontSize = Math.max(10, Math.min(40, this.radius * 0.35));
+
+    if (this.radius < 12) return;
+
+    this.context.save();
+    this.context.font = `${fontSize}px "Segoe UI", "Arial", sans-serif`;
+    this.context.fillStyle = "#ffffff";
+    this.context.shadowColor = "rgba(0, 0, 0, 0.5)";
+    this.context.shadowBlur = 3;
+    this.context.textAlign = "center";
+    this.context.textBaseline = "middle";
+
+    const textWidth = this.context.measureText(this.name).width;
+
+    if (textWidth > this.radius * 1.8) {
+      fontSize = fontSize * ((this.radius * 1.5) / textWidth);
+      this.context.font = `${fontSize}px "Segoe UI", "Arial", sans-serif`;
+    }
+
+    this.context.fillText(this.name, this.x, this.y);
+
+    this.context.restore();
   }
 }
 

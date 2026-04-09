@@ -4,6 +4,8 @@ import SplitBomb from "./SplitBomb.js";
 import Grid from "./Grid.js";
 import CollisionManager from "./CollisionManager.js";
 import MovementManager from "./MovementManager.js";
+import LeaderBoard from "./LeaderBoard.js";
+import funnyNames from "./funnyNames.js";
 
 class Game {
   constructor(canvasId) {
@@ -19,7 +21,7 @@ class Game {
       splitRadius: 40,
       chaseRadius: 200,
       maxFood: 100,
-      maxAgarioRadius: 80,
+      maxAgarioRadius: 100,
       minAgarioRadius: 5,
     };
 
@@ -32,7 +34,22 @@ class Game {
     this.collisionManager = new CollisionManager(this.config);
     this.movementManager = new MovementManager(this.config, this.canvas);
 
+    this.leaderBoard = new LeaderBoard("leaderBoard");
+
+    this.availableNames = [...funnyNames];
+
     this.init();
+  }
+
+  getRandomName() {
+    if (this.availableNames.length === 0) {
+      this.availableNames = [...funnyNames];
+    }
+
+    const randomIndex = Math.floor(Math.random() * this.availableNames.length);
+    const name = this.availableNames[randomIndex];
+
+    return name;
   }
 
   setSizeCanvas() {
@@ -91,8 +108,8 @@ class Game {
       const x = Math.random() * this.canvas.width;
       const y = Math.random() * this.canvas.height;
       const radius = 5 + Math.random() * 10;
-
-      const agario = new Agario(this.context, x, y, radius);
+      const name = this.getRandomName();
+      const agario = new Agario(this.context, x, y, radius, name);
       this.config.agarios.push(agario);
     }
   }
@@ -109,8 +126,8 @@ class Game {
           const x = Math.random() * this.canvas.width;
           const y = Math.random() * this.canvas.height;
           const radius = 3 + Math.random() * 5;
-
-          const agario = new Agario(this.context, x, y, radius);
+          const name = this.getRandomName();
+          const agario = new Agario(this.context, x, y, radius, name);
           this.config.agarios.push(agario);
         }
       }
@@ -202,8 +219,8 @@ class Game {
           this.canvas.height - newRadius,
           Math.max(newRadius, agario.y + offsetY),
         );
-
-        const newAgario = new Agario(this.context, newX, newY, newRadius);
+        const name = this.getRandomName();
+        const newAgario = new Agario(this.context, newX, newY, newRadius, name);
         newAgario.color = this.getRandomColor();
 
         newAgario.velocity = {
@@ -276,6 +293,9 @@ class Game {
 
     this.limitAgarioSize();
     this.spawnNewAgarios();
+
+    this.leaderBoard.update(this.config.agarios);
+
     this.drawAll();
 
     requestAnimationFrame(() => this.animate());

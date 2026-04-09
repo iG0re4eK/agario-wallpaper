@@ -3,10 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agario</title>
+    <title>Agario - Agar.io Clone</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="leaderboard-trigger" id="leaderboardTrigger"></div>
+
+    <div id="leaderBoard">
+      <div class="leaderboard-header">
+        <h2>🏆 ТОП ИГРОКОВ 🏆</h2>
+        <div class="leaderboard-stats">
+          <span>👥 Всего: <span id="totalPlayers">0</span></span>
+        </div>
+      </div>
+      <div class="leaderboard-list">
+        <div class="leaderboard-item header">
+          <span class="rank">#</span>
+          <span class="name">Имя</span>
+          <span class="size">Размер</span>
+        </div>
+        <div id="leaderboardEntries"></div>
+      </div>
+    </div>
+
     <canvas id="canvas"></canvas>
     <script src="./js/main.js" type="module"></script>
   </body>
