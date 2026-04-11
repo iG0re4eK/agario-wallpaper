@@ -6,6 +6,7 @@ import CollisionManager from "./CollisionManager.js";
 import MovementManager from "./MovementManager.js";
 import LeaderBoard from "./LeaderBoard.js";
 import funnyNames from "./funnyNames.js";
+import imageNames from "./imageNames.js";
 
 class Game {
   constructor(canvasId) {
@@ -21,7 +22,7 @@ class Game {
       splitRadius: 40,
       chaseRadius: 200,
       maxFood: 100,
-      maxAgarioRadius: 100,
+      maxAgarioRadius: 200,
       minAgarioRadius: 5,
     };
 
@@ -36,20 +37,42 @@ class Game {
 
     this.leaderBoard = new LeaderBoard("leaderBoard");
 
-    this.availableNames = [...funnyNames];
+    this.availableFunnyNames = [...funnyNames];
+    this.availableImageNames = [...imageNames];
 
     this.init();
   }
 
   getRandomName() {
-    if (this.availableNames.length === 0) {
-      this.availableNames = [...funnyNames];
+    if (this.availableFunnyNames.length === 0) {
+      this.availableFunnyNames = [...funnyNames];
     }
 
-    const randomIndex = Math.floor(Math.random() * this.availableNames.length);
-    const name = this.availableNames[randomIndex];
+    const randomIndex = Math.floor(
+      Math.random() * this.availableFunnyNames.length,
+    );
+    const name = this.availableFunnyNames[randomIndex];
+    this.availableFunnyNames.splice(randomIndex, 1);
 
     return name;
+  }
+
+  getRandomImagePath() {
+    if (this.availableImageNames.length === 0) {
+      this.availableImageNames = [...imageNames];
+    }
+
+    const randomIndex = Math.floor(
+      Math.random() * this.availableImageNames.length,
+    );
+    const imageName = this.availableImageNames[randomIndex];
+    this.availableImageNames.splice(randomIndex, 1);
+
+    return `images/${imageName}`;
+  }
+
+  shouldUseImage() {
+    return Math.random() < 0.5;
   }
 
   setSizeCanvas() {
@@ -109,7 +132,23 @@ class Game {
       const y = Math.random() * this.canvas.height;
       const radius = 5 + Math.random() * 10;
       const name = this.getRandomName();
-      const agario = new Agario(this.context, x, y, radius, name);
+
+      const useImage = this.shouldUseImage();
+      let imagePath = null;
+
+      if (useImage) {
+        imagePath = this.getRandomImagePath();
+      }
+
+      const agario = new Agario(
+        this.context,
+        x,
+        y,
+        radius,
+        name,
+        useImage,
+        imagePath,
+      );
       this.config.agarios.push(agario);
     }
   }
@@ -127,7 +166,23 @@ class Game {
           const y = Math.random() * this.canvas.height;
           const radius = 3 + Math.random() * 5;
           const name = this.getRandomName();
-          const agario = new Agario(this.context, x, y, radius, name);
+
+          const useImage = this.shouldUseImage();
+          let imagePath = null;
+
+          if (useImage) {
+            imagePath = this.getRandomImagePath();
+          }
+
+          const agario = new Agario(
+            this.context,
+            x,
+            y,
+            radius,
+            name,
+            useImage,
+            imagePath,
+          );
           this.config.agarios.push(agario);
         }
       }
@@ -220,7 +275,23 @@ class Game {
           Math.max(newRadius, agario.y + offsetY),
         );
         const name = this.getRandomName();
-        const newAgario = new Agario(this.context, newX, newY, newRadius, name);
+
+        const useImage = this.shouldUseImage();
+        let imagePath = null;
+
+        if (useImage) {
+          imagePath = this.getRandomImagePath();
+        }
+
+        const newAgario = new Agario(
+          this.context,
+          newX,
+          newY,
+          newRadius,
+          name,
+          useImage,
+          imagePath,
+        );
         newAgario.color = this.getRandomColor();
 
         newAgario.velocity = {

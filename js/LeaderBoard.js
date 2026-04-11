@@ -71,8 +71,8 @@ class LeaderBoard {
     const nameSpan = document.createElement("span");
     nameSpan.className = "name";
     let displayName = player.name || "Безымянный";
-    if (displayName.length > 15) {
-      displayName = displayName.slice(0, 12) + "...";
+    if (displayName.length > 30) {
+      displayName = displayName.slice(0, 30) + "...";
     }
     nameSpan.textContent = displayName;
 
