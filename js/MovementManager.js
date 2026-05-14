@@ -98,9 +98,15 @@ class MovementManager {
   }
 
   getSpeed(agario) {
-    const baseSpeed = 3.0;
+    const baseSpeed = 3;
     const sizeFactor = 1 - (agario.radius / 200) * 0.7;
     return Math.max(1.2, baseSpeed * sizeFactor);
+  }
+
+  getChaseRadius(agario) {
+    const baseRadius = 150;
+    const radiusMultiplier = 2.5;
+    return Math.min(800, baseRadius + agario.radius * radiusMultiplier);
   }
 
   findTarget(agario, currentIndex) {
@@ -109,6 +115,9 @@ class MovementManager {
     let predators = [];
     let nearestFood = null;
     let nearestFoodDistance = Infinity;
+
+    const chaseRadius = this.getChaseRadius(agario);
+    const predatorAvoidRadius = chaseRadius * 0.8;
 
     for (let j = 0; j < this.config.agarios.length; j++) {
       if (currentIndex === j) continue;
@@ -123,7 +132,7 @@ class MovementManager {
       const dy = other.y - agario.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
 
-      if (canEat && distance < this.config.chaseRadius) {
+      if (canEat && distance < chaseRadius) {
         const score = (1 / distance) * (1 / other.radius);
         if (score > nearestPreyScore) {
           nearestPreyScore = score;
@@ -131,7 +140,7 @@ class MovementManager {
         }
       }
 
-      if (canBeEaten && distance < this.PREDATOR_AVOID_RADIUS) {
+      if (canBeEaten && distance < predatorAvoidRadius) {
         predators.push({
           x: other.x,
           y: other.y,

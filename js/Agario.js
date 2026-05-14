@@ -92,26 +92,26 @@ class Agario {
 
   drawName() {
     if (!this.name) return;
-
-    let fontSize = Math.max(10, Math.min(40, this.radius * 0.35));
-
     if (this.radius < 12) return;
+
+    let fontSize = Math.max(12, Math.min(45, this.radius * 0.35));
 
     this.context.save();
     this.context.font = `${fontSize}px "Segoe UI", "Arial", sans-serif`;
-    this.context.fillStyle = "#ffffff";
-    this.context.shadowColor = "rgba(0, 0, 0, 0.5)";
-    this.context.shadowBlur = 3;
     this.context.textAlign = "center";
     this.context.textBaseline = "middle";
 
     const textWidth = this.context.measureText(this.name).width;
-
-    if (textWidth > this.radius * 1.8) {
-      fontSize = fontSize * ((this.radius * 1.5) / textWidth);
+    if (textWidth > this.radius * 1.6) {
+      fontSize = fontSize * ((this.radius * 1.4) / textWidth);
       this.context.font = `${fontSize}px "Segoe UI", "Arial", sans-serif`;
     }
 
+    this.context.strokeStyle = "#000000";
+    this.context.lineWidth = 3;
+    this.context.strokeText(this.name, this.x, this.y);
+
+    this.context.fillStyle = "#ffffff";
     this.context.fillText(this.name, this.x, this.y);
 
     this.context.restore();

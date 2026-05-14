@@ -21,6 +21,7 @@ class Game {
       maxAgarios: 30,
       splitRadius: 40,
       chaseRadius: 200,
+      chaseRadiusMultiplier: 1.5,
       maxFood: 100,
       maxAgarioRadius: 200,
       minAgarioRadius: 5,
@@ -41,6 +42,13 @@ class Game {
     this.availableImageNames = [...imageNames];
 
     this.init();
+  }
+
+  getChaseRadius(agario) {
+    return (
+      this.config.chaseRadius +
+      agario.radius * this.config.chaseRadiusMultiplier
+    );
   }
 
   getRandomName() {

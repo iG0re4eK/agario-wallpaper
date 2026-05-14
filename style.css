@@ -57,7 +57,7 @@ body {
 
 .leaderboard-header {
   padding: 15px;
-  background: linear-gradient(135deg, #665006 0%, #dcdc1a 100%);
+  background: linear-gradient(135deg, #066608 0%, #c91adc 100%);
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -96,8 +96,8 @@ body {
 .leaderboard-item.header {
   background: rgba(0, 0, 0, 0.5);
   font-weight: bold;
-  color: #ffd700;
-  border-bottom: 2px solid #ffd700;
+  color: #00ff51;
+  border-bottom: 2px solid #00ff73;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -150,7 +150,7 @@ body {
   50% {
     opacity: 1;
     transform: translateY(-50%) scale(1.05);
-    background: linear-gradient(135deg, #7a5e08 0%, #f0f030 100%);
+    background: linear-gradient(135deg, #087a3b 0%, #33f030 100%);
   }
 }
 
